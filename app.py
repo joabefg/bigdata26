@@ -28,12 +28,24 @@ df_ml = df_ml.rename(columns={
     "avaliacao": "avaliacao",
     "unidades_vendidas": "vendas"
 })
-# Hoje
-# 4. Juntar os três datasets em um
-# 5. converter as colunas decimais para decimal
-# 6. tirar pontos e vírgulas dos campos inteiros
 
-# Amanhã
+"""
+# 4. Juntar os três datasets em um
+df_vendas = df_amz.merge(df_shp, how = 'outer')
+df_vendas = df_vendas.merge(df_ml, how = 'outer')
+print(df_vendas.columns)
+"""
+df_vendas = pd.concat([df_amz, df_shp, df_ml], axis=0, ignore_index=True)
+
+
+# 5. converter as colunas decimais para decimal
+df_vendas['preco'] = df_vendas['preco'].astype(str).str.replace(',','.', regex=False)
+df_vendas['preco'] = pd.to_numeric(df_vendas['preco'],errors='coerce')
+
+# 6. tirar pontos e vírgulas dos campos inteiros
+df_vendas['vendas'] = df_vendas['preco'].astype(str).str.replace(',','', regex=False)
+
+# Hoje
 # 7. Validar campos de texto.
 # 8. Validar campos decimais.
 # 9. Validar campos inteiros. 
